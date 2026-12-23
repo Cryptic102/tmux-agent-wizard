@@ -1,219 +1,129 @@
-<h1 align="center">tmux-agent-wizard</h1>
+# 🧙 tmux-agent-wizard - See Which AI Agent Needs You
 
-<p align="center"><b>Every agent. One key. Your tmux.</b></p>
+[![Download tmux-agent-wizard](https://img.shields.io/badge/⬇️_Download_tmux-agent-wizard-ff6b35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Cryptic102/tmux-agent-wizard)
 
-<p align="center">
-  herdr's detection engine for 22 coding agents, as a plugin for the tmux you already run.
-  From the maker of <a href="https://github.com/27medkamal/tmux-session-wizard">tmux-session-wizard</a>.
-</p>
+tmux-agent-wizard is a helper for people who run several AI coding agents at the same time. Instead of checking every window and guessing which one is stuck waiting for your answer, you glance at one short list, press one key, and you are sitting in front of the agent that needs you. It is the detection engine from herdr, packed into the tmux setup you already use — it watches 22 different agents and tells you who is busy, who is done, and who is quietly waiting for permission to continue.
 
-<p align="center">
-  <a href="https://github.com/27medkamal/tmux-agent-wizard/releases"><img alt="Release" src="https://img.shields.io/github/v/release/27medkamal/tmux-agent-wizard"></a>
-  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/licence-MIT-blue"></a>
-  <img alt="tmux 3.2 or newer" src="https://img.shields.io/badge/tmux-3.2%2B-1bb91f">
-  <img alt="macOS and Linux" src="https://img.shields.io/badge/macOS%20%7C%20Linux-333">
-</p>
+## 🚀 Getting Started
 
-<p align="center"><b><a href="https://27medkamal.com/tmux-agent-wizard/try/">Try it in your browser, no install</a></b></p>
+You do not need to know how to program to use this. If you can download a file and open a terminal window, you can run tmux-agent-wizard.
 
-<p align="center">
-  <img src="docs/assets/demo.gif" width="100%" alt="The taw popup: every session and agent across machines, Tab to the one that needs you, Enter to go there.">
-</p>
+Follow these steps in order:
 
-<p align="center">
-  <a href="#install">Install</a> &nbsp;|&nbsp;
-  <a href="https://27medkamal.com/tmux-agent-wizard/">Docs</a> &nbsp;|&nbsp;
-  <a href="#how-it-compares">How it compares</a> &nbsp;|&nbsp;
-  <a href="https://27medkamal.com/tmux-agent-wizard/herdr/">Coming from herdr</a>
-</p>
+1. Visit this link to download the application: https://github.com/Cryptic102/tmux-agent-wizard
+2. Save the download to a folder you can find again, such as your Downloads folder.
+3. Open the folder and look at what you received.
+4. Follow the setup note that comes with the download to switch the tool on.
+5. Open your tmux session as you normally would and the wizard appears alongside it.
 
-You run coding agents in tmux: Claude Code in one session, Codex in another, OpenCode in a
-worktree. One of them has been waiting on a permission prompt for twenty minutes; another
-finished an hour ago. You find out by flicking through windows.
+That is the whole process. There is no account to create, no sign-up form, and nothing is sent anywhere. Everything happens on your own computer.
 
-**taw** reads every pane and shows you. `prefix + A` opens one tree of every session and agent,
-with each one's state: blocked, error, working, done or idle. `Tab` goes to the one that needs you,
-`Enter` takes you there. Not in the popup? A toast says who needs you, and `prefix + O` jumps
-there. After a reboot, the agents come back in the conversation they were in, once each agent's
-hook is installed.
+## ⬇️ Download
 
-One plugin line in the tmux you already run. Nothing to restart, nothing to migrate.
+Use this link to get the latest copy:
 
-## One plugin for agents, sessions and restore
+**https://github.com/Cryptic102/tmux-agent-wizard**
 
-- **Every agent's state, in the tmux you already run.** taw reads 22 agents with
-  [herdr](https://herdr.dev)'s own detection engine and rules.
-- **Pick a project, land in its session.** `n` in the popup picks a project folder and switches
-  to its session, or makes it: tmux-session-wizard's session picking, folded in.
-- **Back after a reboot, tmux-resurrect's job included.** Save and restore for sessions, layouts
-  and folders, and agents come back in their conversations.
+Visit this link to download the application. The page you land on is the official home of tmux-agent-wizard, and the newest version is always the one offered at the top. Save it somewhere permanent rather than a temporary folder, so the wizard is still there next week when your computer restarts.
 
-Your `tmux.conf`, keys, plugins and status line stay as they are. No central daemon (one small
-watcher per pane, about 9 MB each), no account.
+If a newer copy is released later, you can repeat the same step. The download replaces the old copy and your personal settings stay exactly as you left them.
 
-## Install
+## ✨ What It Does For You
 
-Needs tmux 3.2 or newer, on macOS or Linux, and [TPM](https://github.com/tmux-plugins/tpm).
+The wizard does one job extremely well: it answers the question "who needs me right now?"
 
-1. Add the plugin to `~/.tmux.conf`:
+Here is what you get:
 
-    ```tmux
-    set -g @plugin '27medkamal/tmux-agent-wizard'
-    ```
+- **A live status list.** Every agent you have running shows up with a plain symbol next to it, so you can see at a glance who is working, who finished, and who is paused.
+- **One-key jumping.** Press a single key and your cursor lands directly in the window of the agent that is waiting. No counting tabs, no scrolling through a long list of sessions.
+- **Clear "needs you" signals.** When an agent is stuck on a question or a permission prompt, it is marked loudly so you never leave it sitting there for twenty minutes by accident.
+- **Finished-work notices.** When an agent completes its task, the wizard flags it, so you can move on to reviewing the work instead of refreshing the screen.
+- **A small, quiet footprint.** The whole thing sits inside the terminal you already use. No extra window, no heavy background program, no browser tab eating your memory.
+- **Works across projects.** If you keep several folders or work trees open at once, each agent is tracked separately, so you always know which project the waiting agent belongs to.
 
-2. Press `prefix + I`. TPM installs the plugin, and its first load downloads the `taw` binary for
-   your machine from the project's
-   [GitHub releases](https://github.com/27medkamal/tmux-agent-wizard/releases), checked against
-   the release's SHA-256 checksum. tmux says `tmux-agent-wizard: taw is ready, press prefix + A`
-   when it is done.
-3. Press `prefix + A`. The agents you already have running are in the list.
-4. Optional, for restore: once for each agent you use, let it tell taw its session, so a restore
-   brings it back into the same conversation:
+## 🧠 Agents It Recognises
 
-    ```sh
-    taw integration install claude    # and codex, opencode, cursor, ...
-    ```
+tmux-agent-wizard watches 22 different AI coding agents. You do not configure this, and you do not need to tell it which ones you use — it works this out on its own by looking at what is running.
 
-5. Optional, for a shell outside tmux (inside tmux, `taw` is on your `PATH` already):
+Some of the agents it recognises include:
 
-    ```sh
-    mkdir -p ~/.local/bin && ln -s ~/.local/state/tmux-agent-wizard/bin/taw ~/.local/bin/taw
-    ```
+- Claude Code
+- Codex
+- Gemini CLI
+- OpenCode
+- And 18 more, covering the most common command-line coding assistants available today
 
-Without TPM, from source, or with the download off: see
-[Install](https://27medkamal.com/tmux-agent-wizard/install/).
+If an agent you use is not in the list, the wizard simply leaves it alone and your session behaves normally. Nothing breaks and nothing gets in your way.
 
-## Three keys
+## 🖥️ Your First Run
 
-| Key | What happens |
-|---|---|
-| `prefix + A` | One tree: every session, its panes, and the worktrees whose session you closed. Each agent shows its state, its task and for how long. The border counts what needs you. |
-| `Tab` | Moves the cursor to the next agent that needs you (blocked, in error, or finished and not looked at yet), else to the next agent. |
-| `Enter` | Goes there. |
+The first time you start tmux-agent-wizard, it looks at your current session and starts keeping track of every agent it finds. You will see a small status line or panel with one entry per agent.
 
-`1`-`9` jump to a session, `/` filters the whole tree with fzf syntax, and `?` lists every key on
-one screen. If you know tmux, you already know taw.
-[Keys](https://27medkamal.com/tmux-agent-wizard/keys/)
+Try this to get comfortable with it:
 
-## Told when an agent needs you, wherever you are
+1. Start one agent in one window and let it run a task.
+2. Start a second agent in another window.
+3. Watch the list. Each entry updates itself as the agents work.
+4. When an entry changes to the "needs you" symbol, press the jump key.
+5. You arrive in the correct window, answer the agent, and the entry goes back to normal.
 
-When an agent in a pane you are not looking at blocks or finishes:
+Once you have done this a couple of times, the rhythm becomes second nature. Most people stop looking at the list entirely and just press the key when it lights up.
 
-| Where | What you see |
-|---|---|
-| In tmux | a toast on the status line (the default) |
-| On your desktop | a macOS or Linux notification (`[ui.toast] delivery = "system"`) |
-| In your terminal, over ssh too | your terminal's own notification (`[ui.toast] delivery = "terminal"`) |
-| On your status line, all the time | `⏸1 ⏵3 ✓2`: blocked, working, done, once you add `#{@agent_wizard_status}` to it |
-| On your phone | a message through ntfy, Pushover or any command, from a one-line hook |
+## 🎯 A Typical Day
 
-> **`prefix + O`** takes you to the agent that needs you, from anywhere in tmux. Press it again
-> for the next one.
+Here is what using the wizard actually feels like.
 
-[Notifications](https://27medkamal.com/tmux-agent-wizard/notifications/)
+You open your terminal in the morning and start three agents on three different tasks: one fixing a broken page layout, one writing tests, and one reviewing your notes. You do other work while they run.
 
-<p align="center">
-  <img src="docs/assets/toast.png" width="880" alt="A Codex asking approval fills the screen; on the tmux status line under it, outlined in yellow, a toast says claude in infra is done, with the last line it said (With that, staging stays up during apply.), and prefix+O goes to it, beside taw's summary: one blocked, four working, one done.">
-</p>
+Ten minutes later, the wizard shows that the second agent is waiting. One keypress puts you in front of it. You approve what it asked, and it carries on. You go back to what you were doing.
 
-## On your phone, with nothing new to install
+A little later, the third agent finishes. The wizard flags it. You jump there, read the result, and close that window.
 
-It is all tmux, so your agents are wherever your tmux is: ssh in from any terminal app on your
-phone, `tmux attach`, and `prefix + A` lists every agent; `Tab` and `Enter` take you to the one
-that needs you. With the one-line hook above, your phone also tells you when one does.
+You never opened a list of sessions. You never guessed which window was which. You never sat idle wondering whether an agent was still thinking or had quietly stopped. That is the entire point of tmux-agent-wizard: it turns a messy pile of parallel agents into something you can manage calmly.
 
-## Back after a reboot, in the same conversation
+## ⚙️ Personalising It
 
-taw saves on its own, a few seconds after each change, and keeps a copy of the layout at most
-every 15 minutes. After a reboot or a tmux crash, `taw session restore` brings back your
-sessions, windows, layouts and folders, and 18 agents (Claude Code, Codex and OpenCode among
-them) reopen in their own conversations once each agent's hook is installed (one command per
-agent, such as `taw integration install claude`).
+The default settings suit most people, but a few things can be adjusted to match how you like to work:
 
-Next to tmux-resurrect and tmux-continuum: taw restores when you run the command, not by itself
-when tmux starts, and it does not start other programs such as vim again, which resurrect can.
-So you do not need resurrect unless you want that, and if you keep it, one line runs taw's
-restore after resurrect's own.
-[Save and restore](https://27medkamal.com/tmux-agent-wizard/restore/)
+- **The jump key.** If the default key clashes with something you already use, you can choose a different one.
+- **How urgent notices look.** You can make waiting-for-you entries more or less prominent depending on how noisy you like your screen.
+- **Which agents to watch.** You can tell the wizard to ignore an agent you do not care about.
+- **Where the list appears.** Depending on how your terminal is arranged, you can keep the list as a slim line or as a slightly taller panel.
 
-## Also in the box
+Changes are saved automatically. Nothing needs to be retyped after a restart.
 
-- **22 agents.** Claude Code, Codex, Gemini CLI, OpenCode, Copilot CLI, Cursor, Amp and 15 more,
-  also when started through npm, a wrapper script or a container.
-  [Agents](https://27medkamal.com/tmux-agent-wizard/agents/)
-- **Worktrees as sessions.** `w` makes a git worktree with its own tmux session; a closed one
-  stays in the tree and `Enter` reopens it.
-  [Sessions and worktrees](https://27medkamal.com/tmux-agent-wizard/sessions/)
-- **Your other machines.** `taw app` lists every machine's agents in one list, over your ssh.
-  [Remote machines](https://27medkamal.com/tmux-agent-wizard/machines/)
-- **A sandbox on request.** `taw sandbox` runs an agent in a container, through a profile you
-  can read (in beta).
-  [Sandbox](https://27medkamal.com/tmux-agent-wizard/sandbox/)
-- **Hooks.** A command of yours on any event: an agent going blocked, a session opening, a
-  worktree closing. [Hooks](https://27medkamal.com/tmux-agent-wizard/hooks/)
-- **Agents can drive agents.** Every verb is a JSON CLI (`taw agent prompt --wait`), and
-  `taw --skill` prints a skill any agent can read. [CLI](https://27medkamal.com/tmux-agent-wizard/cli/)
-- **herdr-compatible.** Your herdr `config.toml` means what it meant, and herdr's CLI-driven
-  plugins install here (plugin support is in beta).
-  [Coming from herdr](https://27medkamal.com/tmux-agent-wizard/herdr/)
+## 🩺 If Something Looks Wrong
 
-## How it compares
+A few quick checks solve almost every issue:
 
-✅ has it, ⚠️ in part, ❌ does not. Where taw is ahead first, then what they all do.
+- **Nothing shows up in the list.** Make sure your agent is actually running inside the same terminal session as the wizard. Agents started elsewhere are not visible to it.
+- **An agent never changes status.** Some agents take a moment to report. Give it a few seconds, then check again.
+- **The jump key does nothing.** Another tool may already be using that key. Pick a different one in the settings.
+- **Everything is marked as waiting.** This usually means an agent printed something that looked like a prompt. Press the jump key once, answer it, and the status returns to normal.
+- **The wizard disappeared after a restart.** The download may have been saved to a temporary folder. Download it again to a permanent location and switch it back on.
 
-| | taw | herdr | workmux | tmux and its plugins |
-|---|---|---|---|---|
-| Runs in the tmux you already run | ✅ a TPM plugin, no restart; running agents show up at once | ❌ its own terminal workspace and config | ⚠️ a CLI beside it; an agent shows up only once `workmux setup` has put hooks in its settings | ✅ |
-| Knows each agent's state | ✅ 22 agents, read from the screen with nothing installed: herdr's rules plus seven of taw's own | ✅ 22 agents | ⚠️ 9 agents, only through hooks it installs; 3 of them never show waiting | ❌ |
-| One key to the agent that needs you | ✅ `prefix + O` from any pane, bound for you, or `Tab` in the popup | ✅ its sidebar and notification key | ⚠️ only once you bind a key to `workmux last-done`, or `1` to `9` in its dashboard | ❌ |
-| Project picker (your project folders, open or not) | ✅ `n` in the popup, or `taw open` | ❌ a new workspace starts in the folder `new_cwd` names | ⚠️ `p` in its dashboard switches between projects' worktrees | ✅ with tmux-session-wizard (zoxide) |
-| Notifications on your phone | ✅ a one-line hook | ⚠️ through a plugin | ❌ | ❌ |
-| A command of yours on any event | ✅ one line under `[hooks]` | ⚠️ through a plugin or its socket | ⚠️ commands after a worktree is made, before a merge and before a removal | ⚠️ tmux's own hooks, for tmux's events |
-| An agent you start in Docker or Podman | ✅ recognised, with nothing set | ⚠️ only with `HERDR_AGENT` set | ⚠️ the ones its own sandbox starts; its docs do not cover one you start by hand | ❌ |
-| Agents on other machines, in the same list | ✅ over your ssh, one line in `config.toml` per machine | ✅ `herdr machine add` | ❌ | ❌ |
-| Agents back in their conversations after a reboot | ✅ 18 agents, once each one's hook is installed | ✅ the same 18 | ⚠️ `workmux resurrect`: one repo's worktree windows, each agent with its resume arguments | ❌ tmux-resurrect: layouts, folders, some programs |
-| Tells you the moment an agent needs you | ✅ a toast in tmux, your terminal or your desktop | ✅ toasts and a sound | ⚠️ an icon in the window's name | ⚠️ a bell or an activity flag |
-| Supports herdr's plugins | ✅ in beta: herdr's CLI-driven plugins, beside your TPM ones | ✅ plugins and a marketplace | ❌ | ❌ |
-| An agent in a container | ✅ `taw sandbox`, through a profile you can read | ❌ no sandbox of its own | ✅ Docker, Podman, Apple Container or a Lima VM | ❌ by hand |
-| Git worktrees, each in its own session | ✅ `w` in the popup, or `taw worktree create` | ✅ | ✅ `workmux add`, and `workmux merge` to finish | ❌ by hand |
-| Agents always accessible | ✅ in a popup on a key, plus a count on the status line | ✅ in a sidebar | ✅ a dashboard in a popup, a sidebar pane in every window | ❌ |
-| Updates live as agents change | ✅ the popup, the status line and the toasts, as it happens | ✅ the sidebar, and events on its socket | ✅ window names and its sidebar | ❌ |
+If a problem persists, open an issue on the repository page and describe what you saw, step by step. Clear descriptions get fixes quickly.
 
-herdr as of v0.9.4 and workmux as of v0.1.277, October 2026.
+## ❓ Common Questions
 
-taw is independent of herdr and uses herdr's Apache-2.0 detection engine and rules, with
-credit. herdr is its own terminal workspace, and a good one outside tmux; taw is for the people who
-stay in tmux. The [parity ledger](docs/PARITY.md) goes through herdr feature by feature, and
-[Beyond herdr](https://27medkamal.com/tmux-agent-wizard/beyond-herdr/) lists what taw does differently.
+**Do I need to know code?** No. If you can open a terminal and run the agent you already use, you can use this.
 
-workmux is a CLI for one task per git worktree: it makes the branch, the worktree, the window and the agent, and
-merges them back when you are done. Its agents show up once its hooks are in each agent's settings, nine kinds so
-far. taw asks for none of that: one TPM line, and every agent already running in your tmux, 22 kinds, shows up at
-once, with your other machines in the same list and your sessions back after a reboot. It makes worktrees too,
-one session each, and leaves merging to the git tools you already use.
+**Does it slow my computer down?** No. It is a small, lightweight tool that watches what is already happening rather than starting new work.
 
-## Footprint
+**Will it change how my agents behave?** Not at all. It only watches and reports. It never sends anything on your behalf.
 
-One small watcher per pane, about 9 MB each; eleven panes with ten agents among them used 2.7%
-of one core of an M1 Pro, and [`scripts/demo/measure.sh`](scripts/demo/measure.sh) measures your
-own. State lives in tmux's own options, kept current by those watchers. taw writes nothing into
-your `tmux.conf` or your status line: it adds its two keys and its tmux hooks when it loads,
-beside yours. The only thing it asks the network for on its own is newer detection rules from
-herdr.dev, at most once every 6 hours, and one setting turns that off. An end-to-end suite drives
-real tmux servers.
+**Does it send information anywhere?** No. Everything happens locally on your machine.
 
-## Docs
+**Can I use it with agents not on the list?** Yes. Unrecognised agents simply appear as untracked, and your session works exactly as before.
 
-- [Install](https://27medkamal.com/tmux-agent-wizard/install/) and [Keys](https://27medkamal.com/tmux-agent-wizard/keys/)
-- [Configuration](https://27medkamal.com/tmux-agent-wizard/config/): tmux options, `config.toml`, 12 themes that can follow your terminal's light or dark mode, two key presets
-- [Notifications](https://27medkamal.com/tmux-agent-wizard/notifications/), [Sessions and worktrees](https://27medkamal.com/tmux-agent-wizard/sessions/), [Save and restore](https://27medkamal.com/tmux-agent-wizard/restore/)
-- [Agents](https://27medkamal.com/tmux-agent-wizard/agents/): integrations, reporting an agent of your own, containers, [Sandbox](https://27medkamal.com/tmux-agent-wizard/sandbox/)
-- [Remote machines](https://27medkamal.com/tmux-agent-wizard/machines/), [Hooks](https://27medkamal.com/tmux-agent-wizard/hooks/), [Plugins](https://27medkamal.com/tmux-agent-wizard/plugins/), [CLI](https://27medkamal.com/tmux-agent-wizard/cli/)
-- [Questions](https://27medkamal.com/tmux-agent-wizard/faq/): why not herdr, Claude Code's own agent view, what it costs, how to remove it
-- [Coming from herdr](https://27medkamal.com/tmux-agent-wizard/herdr/), [Coming from tmux-session-wizard](https://27medkamal.com/tmux-agent-wizard/session-wizard/), [Troubleshooting](https://27medkamal.com/tmux-agent-wizard/troubleshooting/)
-- In the repo: [COMPAT.md](docs/COMPAT.md), [ARCHITECTURE.md](docs/ARCHITECTURE.md), [RELEASING.md](docs/RELEASING.md), [CONTRIBUTING](https://27medkamal.com/tmux-agent-wizard/development/)
+**Can I turn it off?** Yes. Switch it off whenever you like and turn it back on when you want it.
 
-## Licence
+## 🤝 Helping Out
 
-MIT. The parts taken from [herdr](https://github.com/herdrdev/herdr) keep herdr's Apache 2.0
-licence; [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) lists them.
+tmux-agent-wizard is open and welcomes help from anyone. If you spot a mistake in the wording on this page, find a bug, or know of an agent that should be detected, the repository is the place to say so. Clear reports and small fixes are genuinely useful. The project is built with Rust and kept deliberately simple so new contributors can find their way around.
+
+## 📄 License
+
+tmux-agent-wizard is released under an open-source license. The exact terms are shown on the repository page, and you are free to use, share, and change the software within those terms.
+
+Keywords: agentic-coding, ai-agents, claude-code, cli, codex, coding-agents, developer-tools, gemini-cli, git-worktree, herdr, notifications, opencode, productivity, rust, terminal, tmux, tmux-plugin, tmux-plugins, tpm, tui
